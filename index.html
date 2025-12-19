@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>미니게임 천국</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-container">
+        <div id="menu-screen" class="screen active">
+            <h1>🎮 미니게임 천국</h1>
+            <p>플레이할 게임을 선택하세요</p>
+            <button onclick="showScreen('snake-screen'); startSnake();">🐍 지렁이 게임</button>
+            <button onclick="showScreen('roulette-screen')">🎡 행운의 룰렛</button>
+            <button onclick="showScreen('gamble-screen')">💰 홀짝 도박</button>
+        </div>
+
+        <div id="snake-screen" class="screen">
+            <button class="back-btn" onclick="exitGame()">뒤로가기</button>
+            <h2>지렁이 게임</h2>
+            <canvas id="snakeCanvas" width="300" height="300"></canvas>
+            <p>방향키를 사용하여 이동하세요!</p>
+        </div>
+
+        <div id="roulette-screen" class="screen">
+            <button class="back-btn" onclick="exitGame()">뒤로가기</button>
+            <h2>행운의 룰렛</h2>
+            <div id="wheel-container">
+                <div id="wheel">?</div>
+                <div id="pointer">▼</div>
+            </div>
+            <button onclick="spinRoulette()" class="action-btn">돌리기!</button>
+        </div>
+
+        <div id="gamble-screen" class="screen">
+            <button class="back-btn" onclick="exitGame()">뒤로가기</button>
+            <h2>홀짝 맞추기</h2>
+            <div class="money-display">잔액: <span id="money">1000</span>원</div>
+            <div class="btn-group">
+                <button onclick="playGamble('홀')" class="odd-btn">홀</button>
+                <button onclick="playGamble('짝')" class="even-btn">짝</button>
+            </div>
+            <p id="gamble-result">배팅을 시작하세요!</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
